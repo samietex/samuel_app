@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 import { ArrowUpRight, Download } from "lucide-react";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
-import { certifications, education, experiences, publication, resumes } from "@/app/lib/portfolio";
+import {
+  certifications,
+  education,
+  experiences,
+  generalResume,
+  publication,
+  resumes,
+} from "@/app/lib/portfolio";
 
 export const metadata: Metadata = {
   title: "Experience | Samuel Shaibu",
@@ -28,6 +35,10 @@ export default function ExperiencePage() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
+              <a href={generalResume.file} download className="button-primary">
+                <Download className="h-4 w-4" />
+                General resume
+              </a>
               {resumes.map((item) => (
                 <a key={item.role} href={item.file} download className="button-secondary">
                   <Download className="h-4 w-4" />

@@ -1,5 +1,5 @@
-import { Download, FileText } from "lucide-react";
-import { resumes } from "@/app/lib/portfolio";
+import { Download, FileText, Layers } from "lucide-react";
+import { generalResume, resumes } from "@/app/lib/portfolio";
 
 export default function Resumes() {
   return (
@@ -14,7 +14,33 @@ export default function Resumes() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-3">
+        <article className="card mt-12 flex flex-col gap-6 p-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex items-start gap-5">
+            <div className="inline-flex shrink-0 rounded-lg border border-white/10 bg-white/5 p-3 text-[var(--amber)]">
+              <Layers className="h-6 w-6" />
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-white">Not sure which? Get the full picture.</h3>
+              <p className="mt-2 text-sm font-semibold text-[var(--muted-strong)]">
+                {generalResume.focus}
+              </p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {generalResume.points.map((point) => (
+                  <li key={point} className="tag">
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <a href={generalResume.file} download className="button-primary shrink-0">
+            <Download className="h-4 w-4" />
+            Download general resume
+          </a>
+        </article>
+
+        <div className="mt-4 grid gap-4 lg:grid-cols-3">
           {resumes.map((item) => (
             <article key={item.role} className="card flex flex-col p-6">
               <div className="inline-flex w-fit rounded-lg border border-white/10 bg-white/5 p-3 text-[var(--teal)]">

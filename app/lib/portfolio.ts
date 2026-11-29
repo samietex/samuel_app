@@ -10,6 +10,18 @@ export const proofPoints = [
   { value: "18+", label: "peer-reviewed tutorials" },
 ];
 
+// Combines all three role resumes for visitors who want the whole picture.
+export const generalResume = {
+  role: "General",
+  file: "/Samuel_Shaibu_General_Resume.pdf",
+  focus: "Analysis, data science and data engineering in one resume",
+  points: [
+    "Dashboards, KPIs and pricing analysis",
+    "Statistics, experimentation and machine learning",
+    "AWS pipelines, dbt, Databricks and Terraform",
+  ],
+};
+
 export const resumes = [
   {
     role: "Data Analyst",
