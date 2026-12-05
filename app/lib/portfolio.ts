@@ -133,6 +133,29 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Power BI", "DAX", "SQL", "PySpark", "AWS Glue", "Athena", "Step Functions", "Terraform"],
   },
   {
+    slug: "airline-survey-shortening",
+    title: "A shorter airline survey, without losing what it tells you",
+    label: "Statistics",
+    kind: "Client work",
+    summary:
+      "Used a regression model in Python to show which of 26 brand questions an airline could drop from its customer survey, with almost no loss in any market.",
+    context:
+      "An international airline's customer survey asks travellers to rate it on 26 statements about the brand. Every extra question makes the survey longer for respondents, so the brand team wanted to know which ones they could cut without losing insight.",
+    did: [
+      "Checked the data in Python and SQL against the figures already in the airline's reports before any modelling began. All 26 matched within half a point.",
+      "Measured how much each question helps explain whether travellers consider, prefer and recommend the airline, and set one rule, that nothing could go if any region lost too much.",
+      "When that rule blocked every cut, worked out why instead of loosening it. It was reacting to random noise, not real loss, so I fixed it.",
+      "Showed the margin of error on every market comparison and corrected for the many comparisons made, so no one acts on a difference that isn't there.",
+      "Built the study as tested Python code with automated checks and a dated record of each decision, and revised it after a colleague's review.",
+    ],
+    outcome: [
+      "A recommendation to drop 3 of the 26 questions, with the rest losing at most 0.006 of explained variance in any region.",
+      "The result held when re-run without the 14.7% of respondents who gave every statement the same score.",
+    ],
+    learned: "When a rule blocks every answer, find out why before you loosen it.",
+    stack: ["Python", "pandas", "SciPy", "SQL", "Regression", "Bootstrap", "pytest", "GitHub Actions"],
+  },
+  {
     slug: "coffee-brand-significance",
     title: "Significance testing for a coffee brand tracker",
     label: "Statistics + BI",
@@ -154,6 +177,31 @@ export const caseStudies: CaseStudy[] = [
     learned:
       "Repeated tests across many KPIs will still flag the odd false positive, so the next step is correcting for multiple comparisons and showing the interval rather than only an arrow.",
     stack: ["Power BI", "DAX", "Python", "pandas", "SQL", "Hypothesis testing"],
+  },
+  {
+    slug: "fabric-capacity-autoscaling",
+    title: "Paying for the capacity we actually use",
+    label: "Data Platform Engineering",
+    kind: "Client work",
+    summary:
+      "Replaced an always-on Microsoft Fabric capacity with one that grows and shrinks with real demand, shipped in stages so client dashboards stayed usable throughout.",
+    context:
+      "The company's client dashboards run on a Microsoft Fabric capacity that is billed by the hour for its size. Leadership noticed we were paying for capacity nobody was using for much of the day. Too small, though, and clients' reports slow down or get rejected.",
+    did: [
+      "Shipped a simple weekday schedule first, as a deliberate stopgap, so the bill came down straight away while the real solution was designed.",
+      "Brought every manual permission and setup step into Terraform, and wrote setup docs that let anyone rebuild or rotate the credentials without me.",
+      "When the schedule left clients with slow reports outside the hours we'd assumed, built a Python controller on Azure that resizes the capacity every minute from real utilization.",
+      "Ran it in a watch-only mode first, logging what it would have done against real demand, before letting it resize anything.",
+      "Built in safety rules from real telemetry. Only one copy acts at a time, every resize is recorded before it's made and confirmed after, and missing data is never treated as zero usage.",
+      "Tuned the settings with before-and-after cost comparisons, and built monitoring that shows what scaling costs and why each resize happened, alerting only on real failures.",
+    ],
+    outcome: [
+      "Live on the main dashboard capacity since September 2026, scaling with demand at any hour instead of following a clock.",
+      "Clients' dashboards stay responsive when they're busy, and the company stops paying peak prices when they're quiet.",
+      "A colleague has since reused it for a second capacity.",
+    ],
+    learned: "A stopgap is a decision, not a placeholder. Ship it, then let it show you what the real solution has to handle.",
+    stack: ["Python", "Azure Functions", "Logic Apps", "Microsoft Fabric", "Terraform", "KQL", "pytest"],
   },
   {
     slug: "brand-index-rebuild",
@@ -329,16 +377,16 @@ export const experiences = [
     role: "Data Scientist",
     period: "Jul 2025 - Present",
     bullets: [
-      "Own client analytics end to end, from raw survey data to KPIs, statistical tests and self-service Power BI dashboards.",
-      "Brought two-proportion significance testing into a brand tracker so teams act on real changes rather than noise.",
-      "Measured the business impact of an airline's advertising and sponsorship through recall versus non-recall comparisons.",
-      "Built 95% confidence intervals into survey reporting tables so every percentage carries its margin of error.",
-      "Turned survey data into pricing and brand decisions for 10+ international studies with Gabor-Granger, CVI/CBI and brand perception models.",
-      "Protected trust in a client's brand index by checking a rebuilt dashboard value by value and tracing every difference to its root cause.",
-      "Built AWS pipelines with Terraform, Glue, PySpark, Athena and Step Functions that stop and alert on incomplete data.",
-      "Kept infrastructure spend low with fit-for-purpose architecture, avoiding about $350+/month in orchestration cost.",
-      "Reduced manual survey and operations work with internal AI tools built on Python, Streamlit, LangChain and the OpenAI API.",
-      "Partner with project managers, sales colleagues and clients on reporting requirements, and present findings to clients.",
+      "Gave an airline an evidence-based case for a shorter, quicker customer survey by using a regression model in Python to find which questions add little in any of its markets.",
+      "Stopped a coffee brand's team reacting to random swings in its survey results by adding significance testing, so its report flags only changes that clear 95% significance.",
+      "Showed an airline the business impact of its advertising and sponsorship by comparing whether travellers who remembered them were more likely to consider, choose and recommend it.",
+      "Kept an airline from acting on false differences between its markets by showing the margin of error on every figure and correcting for the many comparisons made.",
+      "Let an airline's marketing team answer its own questions about the brand with one Power BI report on brand health, competitors and loyalty, built from raw survey data.",
+      "Protected a client's trust in its brand rankings during a reporting overhaul by checking every new figure against the old report and explaining the cause of each difference.",
+      "Kept wrong numbers out of client reports by building AWS data pipelines that stop and alert the team when data is missing or incomplete, instead of publishing it.",
+      "Made adding a brand or market to an airline's reports a simple data update instead of code changes across 27 pipeline files.",
+      "Kept client dashboards responsive while cutting cloud cost by building a Python controller that scales a Microsoft Fabric capacity with real demand, tested in a watch-only mode before going live.",
+      "Turned survey results into clear recommendations that clients' brand and marketing decisions could rest on, working with project managers, sales colleagues and clients on what they need.",
     ],
   },
   {
@@ -347,12 +395,12 @@ export const experiences = [
     role: "Data Analyst",
     period: "Sep 2024 - Jun 2025",
     bullets: [
-      "Improved clients' pricing strategy precision by 15-20% using MaxDiff and Van Westendorp to find what customers were willing to pay.",
-      "Delivered insights at 95%+ data accuracy with performance-tuned SQL for brand and campaign models.",
-      "Focused client campaigns on the few drivers that move brand preference through key driver analysis.",
-      "Built Power BI brand-tracker dashboards with stakeholders for global clients across markets.",
-      "Consolidated survey data into one MS SQL Server reporting database with Python and SQL pipelines.",
-      "Removed recurring manual reporting steps with Power Automate, and tracked data quality for analytical outputs.",
+      "Improved the precision of clients' pricing strategies by 15-20% by using MaxDiff and Van Westendorp surveys to find what customers were willing to pay.",
+      "Delivered insights to clients' decision-makers at 95%+ data accuracy with performance-tuned SQL for their brand and campaign models.",
+      "Focused client campaigns on the 3-5 factors that most move brand preference, using key driver analysis.",
+      "Let global clients track their brand's performance across markets with Power BI dashboards shaped together with them.",
+      "Gave reporting a single, consistent source of survey data by consolidating it into one database with Python and SQL pipelines.",
+      "Saved the team recurring manual reporting work with Power Automate, and gave early warning of data problems by tracking data quality.",
     ],
   },
   {
