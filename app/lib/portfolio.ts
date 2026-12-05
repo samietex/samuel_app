@@ -366,7 +366,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     outcome: ["Plans that adapt to weather and air quality, and an app that always answers."],
     stack: ["Databricks", "Lakebase", "PostgreSQL", "pgvector", "LLM", "MCP", "Python"],
-    href: "https://github.com/all-about-data-and-more",
+    href: "https://github.com/all-about-data-and-more/ai-trip-and-outdoor-activity-planner",
   },
 ];
 
@@ -475,7 +475,10 @@ export const certifications = [
     title: "The Rise of the AI Data Engineer Boot Camp, DataExpert.io (2026)",
     href: "https://learn.dataexpert.io/certification/samietex/the-rise-of-the-ai-data-engineer-boot-camp-8b5975",
   },
-  { title: "Microsoft Certified: Power BI Data Analyst Associate (2023, expired)" },
+  {
+    title: "Microsoft Certified: Power BI Data Analyst Associate (2023, expired)",
+    href: "https://www.credly.com/badges/2cf1be6b-24b4-4895-a777-67b0d7b6709c",
+  },
 ];
 
 export const publication = {
