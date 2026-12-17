@@ -5,7 +5,7 @@ export const headline = "Data Analyst | Data Scientist | Data Engineer";
 
 export const proofPoints = [
   { value: "5+", label: "years in data roles" },
-  { value: "15-20%", label: "better pricing precision for clients" },
+  { value: "40+", label: "students taught data skills" },
   { value: "10+", label: "international studies supported" },
   { value: "18+", label: "peer-reviewed tutorials" },
 ];
@@ -237,14 +237,15 @@ export const caseStudies: CaseStudy[] = [
     context:
       "Clients run international studies to decide how to price products and position their brands. They need answers they can act on, not just tables.",
     did: [
-      "Ran MaxDiff and Van Westendorp analyses to find what customers were willing to pay, and Gabor-Granger models for price-demand curves.",
+      "Built Power BI pricing dashboards on Van Westendorp price tests that turn a wide band of acceptable prices into a specific price, estimating demand and revenue at each price and flagging the price barriers where buyers drop away.",
+      "Ran MaxDiff analyses to find what customers value most, and Gabor-Granger models for price-demand curves.",
       "Applied CVI/CBI computations and brand perception modelling, with performance-tuned SQL behind them.",
       "Ran key driver analysis to find the few factors that actually move brand preference.",
       "Ranked brand attributes by their correlation with brand ratings for a home-fragrance brand, and turned the analysis notebook into a repeatable command-line job.",
       "Presented findings to clients and turned survey results into recommendations their brand and marketing decisions could rest on.",
     ],
     outcome: [
-      "Clients' pricing strategy precision improved by 15-20%.",
+      "Clients got a specific price to charge, with the demand and revenue to expect, instead of a wide band.",
       "Insights delivered at 95%+ data accuracy.",
       "Campaigns focused on the top drivers of brand preference.",
     ],
@@ -395,7 +396,7 @@ export const experiences = [
     role: "Data Analyst",
     period: "Sep 2024 - Jun 2025",
     bullets: [
-      "Improved the precision of clients' pricing strategies by 15-20% by using MaxDiff and Van Westendorp surveys to find what customers were willing to pay.",
+      "Gave clients a clear price to charge rather than a wide band, with Power BI pricing dashboards that estimate demand and revenue at each price from Van Westendorp survey data.",
       "Delivered insights to clients' decision-makers at 95%+ data accuracy with performance-tuned SQL for their brand and campaign models.",
       "Focused client campaigns on the 3-5 factors that most move brand preference, using key driver analysis.",
       "Let global clients track their brand's performance across markets with Power BI dashboards shaped together with them.",
